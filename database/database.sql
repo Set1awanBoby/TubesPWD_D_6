@@ -72,7 +72,7 @@ CREATE TABLE ulasan (
   FOREIGN KEY (id_reservasi) REFERENCES reservasi(id_reservasi) ON DELETE CASCADE
 );
 
--- Akun admin awal: username "admin", password "admin123" (sudah di-hash)
+-- Akun admin awal: username "admin", password "admin123"
 INSERT INTO users (nama_lengkap, username, email, password_hash, no_hp, role)
 VALUES ('Administrator', 'admin', 'admin@homestay.test', '$2y$10$1GUfd.hTkjHT8lUqjwmKqOzyNwj5LsOwJyDRwikeH3ClseBYyvMF2', '081234567890', 'admin');
 

@@ -109,9 +109,21 @@ margin: 30px 0;
     object-fit: cover;
  }
 
-/* Layar kecil (HP): semua jadi satu kolom */
-@media (max-width: 700px) {
-    .galeri { height: 240px; }
-    .detail-grid { grid-template-columns: 1fr; }
-    .wisata { grid-template-columns: 1fr; }
+.pesan {
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.pesan-error {
+    background-color: #FDF2F0;
+    color: #9E3323;
+    border: 1px solid #F3C6BE;
+}
+
+.pesan-sukses {
+    background-color: #F1F7F2;
+    color: #276336;
+    border: 1px solid #C6E0CC;
 }

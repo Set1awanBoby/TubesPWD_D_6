@@ -6,6 +6,38 @@ function e($teks)
     return htmlspecialchars((string)$teks);
 }
 
+// Menghitung jumlah baris hasil SELECT (dipakai di dashboard admin)
+function hitung_baris($query)
+{
+    global $koneksi;
+    $result = mysqli_query($koneksi, $query);
+    return $result ? mysqli_num_rows($result) : 0;
+}
+
+// Menyimpan pesan sementara (flash message) di session, tampil sekali lalu hilang
+function set_pesan($teks, $jenis = "sukses")
+{
+    $_SESSION["pesan"] = array("teks" => $teks, "jenis" => $jenis);
+}
+
+// Menampilkan pesan flash (kalau ada) lalu menghapusnya dari session
+function tampil_pesan()
+{
+    if (isset($_SESSION["pesan"])) {
+        $p = $_SESSION["pesan"];
+        unset($_SESSION["pesan"]);
+        echo '<div class="pesan pesan-' . e($p["jenis"]) . '">' . e($p["teks"]) . '</div>';
+    }
+}
+
+// Mengubah rating (misal 4.5) menjadi teks bintang, contoh: ★★★★☆
+function bintang($rating)
+{
+    $penuh = (int)round((float)$rating);
+    $penuh = max(0, min(5, $penuh));
+    return str_repeat("★", $penuh) . str_repeat("☆", 5 - $penuh) . " (" . number_format((float)$rating, 1) . ")";
+}
+
 function sudah_login()
 {
     return isset($_SESSION["id_user"]);
@@ -23,7 +55,7 @@ function wajib_admin()
 {
     wajib_login();
     if ($_SESSION["role"] != "admin") {
-        header("Location: " . BASE_URL . "/beranda.php");
+        header("Location: " . BASE_URL . "/index.php");
         exit;
     }
 }
@@ -108,7 +140,28 @@ function format_jarak($km)
 
 function tanggal_indo($tgl)
 {
-    return date("d-m-Y", strtotime($tgl));
+    return date("d-M-Y", strtotime($tgl));
+}
+
+// Contoh hasil: "20 November 2026"
+function tanggal_panjang($tgl)
+{
+    $bulan = array(
+        1 => "Januari",
+        "Februari",
+        "Maret",
+        "April",
+        "Mei",
+        "Juni",
+        "Juli",
+        "Agustus",
+        "September",
+        "Oktober",
+        "November",
+        "Desember"
+    );
+    $waktu = strtotime($tgl);
+    return date("j", $waktu) . " " . $bulan[(int)date("n", $waktu)] . " " . date("Y", $waktu);
 }
 
 function label_status($status)
@@ -142,4 +195,47 @@ function label_bayar($status)
 function boleh_ulasan($status, $tgl_checkout)
 {
     return $status == "dikonfirmasi" && $tgl_checkout <= date("Y-m-d");
+}
+
+function kode_reservasi($id_user)
+{
+    global $koneksi;
+    do {
+        $kode = "BB-" . $id_user . mt_rand(10000, 99999);
+        $result = mysqli_query($koneksi, "SELECT id_reservasi FROM reservasi WHERE kode_reservasi='$kode'");
+    } while (mysqli_num_rows($result) > 0);
+    return $kode;
+}
+
+function daftar_metode_bayar()
+{
+    return array("Transfer Bank BCA", "Transfer Bank BRI", "Transfer Bank Mandiri", "DANA", "OVO", "GoPay");
+}
+
+function cek_reservasi($h, $masuk, $keluar, $tamu, $kecuali = 0)
+{
+    if (!$h) return "Homestay tidak ditemukan.";
+    if (!tanggal_valid($masuk) || !tanggal_valid($keluar)) return "Tanggal tidak valid.";
+    if ($masuk < date("Y-m-d")) return "Tanggal check-in tidak boleh sebelum hari ini.";
+    if ($keluar <= $masuk) return "Tanggal check-out harus setelah check-in.";
+    if ($tamu < 1 || $tamu > $h["kapasitas_maks"]) {
+        return "Jumlah tamu harus antara 1 dan " . $h["kapasitas_maks"] . " orang.";
+    }
+    if (!homestay_tersedia($h["id_homestay"], $masuk, $keluar, $kecuali)) {
+        return "Homestay sudah dipesan pada tanggal tersebut.";
+    }
+    return "";
+}
+
+function homestay_tersedia($id_homestay, $masuk, $keluar, $kecuali = 0)
+{
+    global $koneksi;
+    $id_homestay = (int)$id_homestay;
+    $kecuali = (int)$kecuali;
+    $query = "SELECT id_reservasi FROM reservasi
+              WHERE id_homestay='$id_homestay' AND status <> 'dibatalkan'
+              AND id_reservasi <> '$kecuali'
+              AND tgl_checkin < '$keluar' AND tgl_checkout > '$masuk'";
+    $result = mysqli_query($koneksi, $query);
+    return mysqli_num_rows($result) == 0;
 }

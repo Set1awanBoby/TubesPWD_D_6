@@ -74,8 +74,15 @@ $rating = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt2));
             <ul class="menu-navigasi">
                 <li><a href="index.php">Beranda</a></li>
                 <li><a href="#homestay">HomeStay</a></li>
-                <?php if (sudah_login()) { ?>
+                <?php if (sudah_login() && $_SESSION['role'] == 'user') { ?>
                     <li><a href="user/reservasi/reservasi.php">Reservasi Saya</a></li>
+                <?php } ?>
+                <?php if (sudah_login() && $_SESSION['role'] == 'admin') { ?>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/dashboard.php">Dashboard</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/homestay.php">Homestay</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/reservasi.php">Reservasi</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/ulasan.php">Ulasan</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/pengguna.php">Pengguna</a></li>
                 <?php } ?>
 
                 <!-- kalo udah login -->
@@ -138,6 +145,7 @@ $rating = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt2));
             <!-- KANAN: kotak pemesanan -->
             <div class="detail-pesan">
                 <p class="harga-besar"><?php echo rupiah($h["harga_per_malam"]); ?>/malam</p>
+                <?php tampil_pesan(); ?>
 
                 <!-- Form 1: hitung total (method GET, memuat ulang halaman ini) -->
                 <form method="get" action="homestay_detail.php">

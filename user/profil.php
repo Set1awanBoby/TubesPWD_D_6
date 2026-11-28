@@ -98,8 +98,15 @@ $foto = url_foto("profil", $user["foto_profil"]);
             <ul class="menu-navigasi">
                 <li><a href="../index.php">Beranda</a></li>
                 <li><a href="../index.php">HomeStay</a></li>
-                <?php if (sudah_login()) { ?>
+                <?php if (sudah_login() && $_SESSION['role'] == 'user') { ?>
                     <li><a href="reservasi/reservasi.php">Reservasi Saya</a></li>
+                <?php } ?>
+                <?php if (sudah_login() && $_SESSION['role'] == 'admin') { ?>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/dashboard.php">Dashboard</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/homestay.php">Homestay</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/reservasi.php">Reservasi</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/ulasan.php">Ulasan</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/pengguna.php">Pengguna</a></li>
                 <?php } ?>
 
                 <!-- kalo udah login -->

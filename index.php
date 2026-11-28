@@ -75,8 +75,15 @@ $jumlah = mysqli_num_rows($result);
             <ul class="menu-navigasi">
                 <li><a href="index.php">Beranda</a></li>
                 <li><a href="#homestay">HomeStay</a></li>
-                <?php if (sudah_login()) { ?>
+                <?php if (sudah_login() && $_SESSION['role'] == 'user') { ?>
                     <li><a href="user/reservasi/reservasi.php">Reservasi Saya</a></li>
+                <?php } ?>
+                <?php if (sudah_login() && $_SESSION['role'] == 'admin') { ?>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/dashboard.php">Dashboard</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/homestay.php">Homestay</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/reservasi.php">Reservasi</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/ulasan.php">Ulasan</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/pengguna.php">Pengguna</a></li>
                 <?php } ?>
 
                 <!-- kalo udah login -->
@@ -142,66 +149,67 @@ $jumlah = mysqli_num_rows($result);
             </form>
             <div id="status-lokasi"><?php echo $punya_lokasi ? "Lokasi Anda sudah terdeteksi." : ""; ?></div>
         </div>
+    </div>
 
 
-        <!-- Homestay Pilihan -->
-        <div class="featured-section">
-            <h2>Homestay Pilihan<?php echo $punya_lokasi ? " di sekitar Anda" : ""; ?> (<?php echo $jumlah; ?>)</h2>
-            <div class="grid-hasil<?php echo $punya_lokasi ? " dengan-peta" : ""; ?>">
-                <div>
-                    <?php if ($jumlah == 0) { ?>
-                        <p>Tidak ada homestay yang cocok. Coba ubah lokasi, tanggal, atau jumlah penghuni.</p>
-                    <?php } ?>
-                    <?php
-                    // Menerima dan menampilkan data baris demi baris: mysqli_fetch_assoc + while
-                    while ($h = mysqli_fetch_assoc($result)) {
-                        $q = http_build_query(array(
-                            "id" => $h["id_homestay"],
-                            "masuk" => $masuk,
-                            "keluar" => $keluar,
-                            "tamu" => $tamu
-                        )); // mengubah daftar array menjadi teks format parameter URL
-                        // id=3&masuk=2026-11-25&keluar=2026-11-27&tamu=2 
-                        $foto = url_foto("homestay", $h["foto_utama"]);
-                    ?>
-                        <div class="kartu" id="homestay">
-                            <div class="foto-kosong">
-                                <?php if ($foto) { ?>
-                                    <img src="<?php echo e($foto); ?>" alt="<?php echo e($h["nama_homestay"]); ?>" />
-                                <?php } else { ?>
-                                    <img src="uploads/homestay/Gambar Beranda 1 .png" alt="<?php echo e($h["nama_homestay"]); ?>" />
-                                <?php } ?>
-                            </div>
-                            <div class="info">
-                                <h3><?php echo e($h["nama_homestay"]); ?></h3>
-                                <p class="kecil"><?php echo e($h["alamat"]); ?>, <?php echo e($h["kota"]); ?></p>
-                                <p><?php echo e($h["deskripsi"]); ?></p>
-                                <p class="kecil"><?php echo e($h["fasilitas"]); ?> | <?php echo e($h["kapasitas_min"]); ?>-<?php echo e($h["kapasitas_maks"]); ?> orang | <?php echo e($h["jumlah_kamar"]); ?> kamar</p>
-                                <?php if ($h["jarak"] !== null) { // kalo lokasi dinyalakan 
-                                ?>
-                                    <span class="badge"><?php echo format_jarak($h["jarak"]); ?> dari posisi Anda</span>
-                                <?php } ?>
-                            </div>
-                            <div class="harga">
-                                <div>Mulai dari<br /><strong><?php echo rupiah($h["harga_per_malam"]); ?></strong>/malam</div>
-                                <a class="tombol" href="homestay_detail.php?<?php echo e($q); ?>">Lihat &amp; pesan</a>
-                            </div>
+    <!-- Homestay Pilihan -->
+    <div class="featured-section">
+        <h2>Homestay Pilihan<?php echo $punya_lokasi ? " di sekitar Anda" : ""; ?> (<?php echo $jumlah; ?>)</h2>
+        <div class="grid-hasil<?php echo $punya_lokasi ? " dengan-peta" : ""; ?>">
+            <div>
+                <?php if ($jumlah == 0) { ?>
+                    <p>Tidak ada homestay yang cocok. Coba ubah lokasi, tanggal, atau jumlah penghuni.</p>
+                <?php } ?>
+                <?php
+                // Menerima dan menampilkan data baris demi baris: mysqli_fetch_assoc + while
+                while ($h = mysqli_fetch_assoc($result)) {
+                    $q = http_build_query(array(
+                        "id" => $h["id_homestay"],
+                        "masuk" => $masuk,
+                        "keluar" => $keluar,
+                        "tamu" => $tamu
+                    )); // mengubah daftar array menjadi teks format parameter URL
+                    // id=3&masuk=2026-11-25&keluar=2026-11-27&tamu=2 
+                    $foto = url_foto("homestay", $h["foto_utama"]);
+                ?>
+                    <div class="kartu" id="homestay">
+                        <div class="foto-kosong">
+                            <?php if ($foto) { ?>
+                                <img src="<?php echo e($foto); ?>" alt="<?php echo e($h["nama_homestay"]); ?>" />
+                            <?php } else { ?>
+                                <img src="uploads/homestay/Gambar Beranda 1 .png" alt="<?php echo e($h["nama_homestay"]); ?>" />
+                            <?php } ?>
                         </div>
-                    <?php } ?>
-                </div>
-                <?php if ($punya_lokasi) { ?>
-                    <div class="peta">
-                        <h3>Lokasi Anda</h3>
-                        <!-- <iframe> berfungsi membuka halaman web lain di dalam bingkai kecil pada halaman Anda sendiri -->
-                        <!-- ini untuk memuat tampilan peta dari Google Maps tanpa memerlukan API Key -->
-                        <iframe title="Peta lokasi Anda" src="https://maps.google.com/maps?q=<?php echo e($lat); ?>,<?php echo e($lng); ?>&amp;z=14&amp;output=embed"></iframe>
-                        <!-- &amp;z=14 Parameter z (zoom) mengatur tingkat perbesaran peta.  -->
-                        <!-- &amp;output=embed: parameter wajib agar Google Maps menampilkan mode peta tanam (embed) yang bersih tanpa bilah menu atas Google -->
+                        <div class="info">
+                            <h3><?php echo e($h["nama_homestay"]); ?></h3>
+                            <p class="kecil"><?php echo e($h["alamat"]); ?>, <?php echo e($h["kota"]); ?></p>
+                            <p><?php echo e($h["deskripsi"]); ?></p>
+                            <p class="kecil"><?php echo e($h["fasilitas"]); ?> | <?php echo e($h["kapasitas_min"]); ?>-<?php echo e($h["kapasitas_maks"]); ?> orang | <?php echo e($h["jumlah_kamar"]); ?> kamar</p>
+                            <?php if ($h["jarak"] !== null) { // kalo lokasi dinyalakan 
+                            ?>
+                                <span class="badge"><?php echo format_jarak($h["jarak"]); ?> dari posisi Anda</span>
+                            <?php } ?>
+                        </div>
+                        <div class="harga">
+                            <div>Mulai dari<br /><strong><?php echo rupiah($h["harga_per_malam"]); ?></strong>/malam</div>
+                            <a class="tombol" href="homestay_detail.php?<?php echo e($q); ?>">Lihat &amp; pesan</a>
+                        </div>
                     </div>
                 <?php } ?>
             </div>
+            <?php if ($punya_lokasi) { ?>
+                <div class="peta">
+                    <h3>Lokasi Anda</h3>
+                    <!-- <iframe> berfungsi membuka halaman web lain di dalam bingkai kecil pada halaman Anda sendiri -->
+                    <!-- ini untuk memuat tampilan peta dari Google Maps tanpa memerlukan API Key -->
+                    <iframe title="Peta lokasi Anda" src="https://maps.google.com/maps?q=<?php echo e($lat); ?>,<?php echo e($lng); ?>&amp;z=14&amp;output=embed"></iframe>
+                    <!-- &amp;z=14 Parameter z (zoom) mengatur tingkat perbesaran peta.  -->
+                    <!-- &amp;output=embed: parameter wajib agar Google Maps menampilkan mode peta tanam (embed) yang bersih tanpa bilah menu atas Google -->
+                </div>
+            <?php } ?>
         </div>
     </div>
+
 
 
     <!-- Footer -->

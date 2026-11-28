@@ -35,8 +35,15 @@ $result = mysqli_query($koneksi, $query);
             <ul class="menu-navigasi">
                 <li><a href="../../index.php">Beranda</a></li>
                 <li><a href="../../index.php">HomeStay</a></li>
-                <?php if (sudah_login()) { ?>
-                    <li><a href="">Reservasi Saya</a></li>
+                <?php if (sudah_login() && $_SESSION['role'] == 'user') { ?>
+                    <li><a href="reservasi.php">Reservasi Saya</a></li>
+                <?php } ?>
+                <?php if (sudah_login() && $_SESSION['role'] == 'admin') { ?>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/dashboard.php">Dashboard</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/homestay.php">Homestay</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/reservasi.php">Reservasi</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/ulasan.php">Ulasan</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/pengguna.php">Pengguna</a></li>
                 <?php } ?>
 
                 <li>
@@ -54,11 +61,12 @@ $result = mysqli_query($koneksi, $query);
         </div>
     </div>
 
+    <?php tampil_pesan(); ?>
     <h2>Reservasi saya</h2>
     <?php if (mysqli_num_rows($result) == 0) { ?>
         <p>Belum ada reservasi. <a href="<?php echo BASE_URL; ?>/index.php">Cari homestay</a> dan pesan sekarang.</p>
     <?php } else { ?>
-        <p class="kecil">Klik tombol <strong>Lihat bukti</strong> untuk menampilkan kode dan QR code reservasi.</p>
+        <p class="kecil">Klik tombol <strong>Lihat bukti</strong> untuk menampilkan kode reservasi.</p>
         <div class="tabel-bungkus">
             <table>
                 <tr>
@@ -83,17 +91,11 @@ $result = mysqli_query($koneksi, $query);
                         <td><?php echo rupiah($r["total_harga"]); ?></td>
                         <td><span class="status status-<?php echo e($r["status"]); ?>"><?php echo e(label_status($r["status"])); ?></span><br />
                             <span class="kecil"><?php echo e(label_bayar($r["status_bayar"])); ?></span>
-                            <?php if ($r["rating_ulasan"] != null) { ?>
-                                <br /><span class="bintang"><?php echo bintang($r["rating_ulasan"]); ?></span>
-                            <?php } ?>
                         </td>
                         <td>
                             <?php if ($r["status"] == "menunggu" && ($r["status_bayar"] == null || $r["status_bayar"] == "ditolak")) { ?>
                                 <a class="tombol tombol-kecil" href="bayar.php?id=<?php echo e($r["id_reservasi"]); ?>"><?php echo $r["status_bayar"] == null ? "Bayar" : "Upload ulang"; ?></a>
-                                <a class="tombol tombol-kecil tombol-garis" href="reservasi_edit.php?id=<?php echo e($r["id_reservasi"]); ?>">Ubah</a>
-                            <?php } ?>
-                            <?php if (boleh_ulasan($r["status"], $r["tgl_checkout"])) { ?>
-                                <a class="tombol tombol-kecil" href="ulasan.php?id=<?php echo e($r["id_reservasi"]); ?>"><?php echo $r["rating_ulasan"] == null ? "Beri ulasan" : "Ubah ulasan"; ?></a>
+                                <a class="tombol tombol-kecil tombol-garis" href="editReservasi.php?id=<?php echo e($r["id_reservasi"]); ?>">Ubah</a>
                             <?php } ?>
                             <?php if ($r["status"] != "dikonfirmasi") { ?>
                                 <form class="inline" method="post" action="hapusReservasi.php" onsubmit="return confirm('Hapus reservasi ini?');">

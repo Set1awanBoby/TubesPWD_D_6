@@ -1,6 +1,6 @@
 <?php
 // DELETE reservasi milik sendiri (hanya jika belum dikonfirmasi).
-require_once __DIR__ . "/../includes/init.php";
+require_once __DIR__ . "/../../includes/init.php";
 wajib_login();
 global $koneksi;
 
@@ -19,14 +19,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
               WHERE id_reservasi='$id' AND id_user='$id_user' AND status <> 'dikonfirmasi'";
     $result = mysqli_query($koneksi, $query);
 
-    // Seperti contoh materi: pastikan ada baris yang benar-benar terhapus
+    // Seperti contoh materi: pastikan ada baris yangX benar-benar terhapus
     if (mysqli_affected_rows($koneksi) == 1) {
         if ($bayar) {
             hapus_foto("bukti", $bayar["bukti_transfer"]);   // baris pembayaran ikut terhapus (CASCADE)
         }
-        set_pesan("Reservasi dihapus.");
-    } else {
-        set_pesan("Reservasi tidak dapat dihapus.", "error");
     }
 }
 header("Location: reservasi.php");
