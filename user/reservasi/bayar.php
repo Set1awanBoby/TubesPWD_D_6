@@ -204,7 +204,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             <div class="aksi">
                 <button type="submit">Kirim bukti pembayaran</button>
-                <a class="tombol tombol-garis" href="bukti.php?id=<?php echo e($id); ?>">Kembali</a>
+                <a class="tombol tombol-garis" href="reservasi.php">Kembali</a>
             </div>
         </form>
     </div>

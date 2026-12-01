@@ -196,7 +196,6 @@ button:hover {
 }
 
 .kartu:hover {
-    transform: translateY(-2px);
     border-color: #D2C7B8;
     box-shadow: 0 8px 20px rgba(91, 56, 30, 0.08);
 }

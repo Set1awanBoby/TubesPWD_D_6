@@ -217,10 +217,9 @@ $jumlah = mysqli_num_rows($result);
         </div>
     </div>
 
-
-
     <!-- Footer -->
     <div id="footer">
+
         <img src="<?php echo BASE_URL; ?>/assets/img/logo.png" alt="BoBook Watermark" class="footer-logo" />
         <p class="footer-tagline">Cari Penginapan jadi lebih mudah! Temukan tempat menginap terbaik untuk setiap
             Perjalanan bersama BoBook</p>

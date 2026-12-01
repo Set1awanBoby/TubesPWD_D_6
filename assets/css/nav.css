@@ -161,3 +161,23 @@
     gap: 10px;
     justify-content: center;
 }
+
+#footer {
+    text-align: center;
+    padding: 45px 20px 55px 20px;
+}
+
+.footer-logo {
+    height: 60px;
+    width: auto;
+    opacity: 0.3;
+    filter: grayscale(100%);
+    margin-bottom: 12px;
+}
+
+.footer-tagline {
+    font-size: 13px;
+    color: #7A746E;
+    max-width: 520px;
+    margin: 0 auto;
+}

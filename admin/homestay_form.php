@@ -23,7 +23,7 @@ $data = array(
     "foto_utama" => null
 );
 
-// Mode ubah: ambil dulu data yang akan diedit
+// mode ubah: ambil dulu data yang akan diedit
 if ($edit) {
     $result = mysqli_query($koneksi, "SELECT * FROM homestay WHERE id_homestay='$id'");
     if (mysqli_num_rows($result) == 0) {

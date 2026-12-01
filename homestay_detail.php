@@ -159,24 +159,28 @@ $daftar_ulasan = mysqli_query($koneksi, $query);
                 <p class="harga-besar"><?php echo rupiah($h["harga_per_malam"]); ?>/malam</p>
                 <?php tampil_pesan(); ?>
 
-                <!-- Form 1: hitung total (method GET, memuat ulang halaman ini) -->
-                <form method="get" action="homestay_detail.php">
-                    <input type="hidden" name="id" value="<?php echo e($h["id_homestay"]); ?>" />
+                <?php if ($_SESSION['role'] == 'admin') { ?>
+                    <p>Admin tidak bisa memesan homestay !</p>
+                <?php } else { ?>
+                    <!-- Form 1: hitung total (method GET, memuat ulang halaman ini) -->
+                    <form method="get" action="homestay_detail.php">
+                        <input type="hidden" name="id" value="<?php echo e($h["id_homestay"]); ?>" />
 
-                    <label for="masuk">Check-in</label>
-                    <input type="date" id="masuk" name="masuk" value="<?php echo e($masuk); ?>" />
+                        <label for="masuk">Check-in</label>
+                        <input type="date" id="masuk" name="masuk" value="<?php echo e($masuk); ?>" />
 
-                    <label for="keluar">Check-out</label>
-                    <input type="date" id="keluar" name="keluar" value="<?php echo e($keluar); ?>" />
+                        <label for="keluar">Check-out</label>
+                        <input type="date" id="keluar" name="keluar" value="<?php echo e($keluar); ?>" />
 
-                    <label for="tamu">Jumlah tamu</label>
-                    <input type="number" id="tamu" name="tamu" min="<?php echo e($h["kapasitas_min"]); ?>"
-                        max="<?php echo e($h["kapasitas_maks"]); ?>" value="<?php echo $tamu > 0 ? e($tamu) : ""; ?>" />
+                        <label for="tamu">Jumlah tamu</label>
+                        <input type="number" id="tamu" name="tamu" min="<?php echo e($h["kapasitas_min"]); ?>"
+                            max="<?php echo e($h["kapasitas_maks"]); ?>" value="<?php echo $tamu > 0 ? e($tamu) : ""; ?>" />
 
-                    <button type="submit">Hitung total</button>
-                </form>
+                        <button type="submit">Hitung total</button>
+                    </form>
+                <?php } ?>
 
-                <?php if ($total > 0) { ?>
+                <?php if ($total > 0 && $_SESSION['role'] == 'user') { ?>
                     <div class="rincian">
                         <div class="baris"><span><?php echo rupiah($h["harga_per_malam"]); ?> x <?php echo e($malam); ?> malam</span><span><?php echo rupiah($total); ?></span></div>
                         <div class="baris"><span>Biaya Layanan</span><span><?php echo rupiah($biaya); ?></span></div>
@@ -196,9 +200,7 @@ $daftar_ulasan = mysqli_query($koneksi, $query);
                     <?php } else { ?>
                         <p><a class="tombol" href="<?php echo BASE_URL; ?>/auth/login.php">Masuk dulu untuk memesan</a></p>
                     <?php } ?>
-                <?php } else { ?>
-                    <p class="kecil">Isi tanggal check-in dan check-out lalu klik &quot;Hitung total&quot;.</p>
-                <?php } ?>
+                <?php }  ?>
             </div>
         </div>
 
