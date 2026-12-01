@@ -37,23 +37,6 @@ p.kecil {
     margin-bottom: 18px;
 }
 
-p:not(.kecil) {
-    background-color: #FFFFFF;
-    padding: 36px 24px;
-    border-radius: 16px;
-    border: 1px solid #E5DFD7;
-    text-align: center;
-    font-size: 15px;
-    color: #5C5854;
-    margin-top: 16px;
-}
-
-p:not(.kecil) a {
-    color: #5B381E;
-    font-weight: 600;
-    text-decoration: underline;
-}
-
 .tabel-bungkus {
     background-color: #FFFFFF;
     border-radius: 18px;
@@ -87,27 +70,8 @@ table td {
     vertical-align: top;
 }
 
-table tr:last-child td {
-    border-bottom: none;
-}
-
 table tr:hover td {
     background-color: #FCFBF9;
-}
-
-table td:first-child strong {
-    display: inline-block;
-    font-size: 14px;
-    color: #5B381E;
-    letter-spacing: 0.4px;
-    margin-bottom: 8px;
-}
-
-/* Kolom Total Harga */
-table td:nth-child(4) {
-    font-weight: 700;
-    color: #5B381E;
-    white-space: nowrap;
 }
 
 .status {

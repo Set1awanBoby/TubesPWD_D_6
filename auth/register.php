@@ -64,6 +64,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // mengambil value dari form
 
         // mysqli_affected_rows: berapa baris yang berhasil diubah. Harus 1 baris.
         if (mysqli_affected_rows($koneksi) == 1) {
+            set_pesan("Berhasil registrasi, silahkan login");
             header("Location: login.php"); // direct ke login page
             exit;
         } else {
@@ -84,6 +85,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // mengambil value dari form
 </head>
 
 <body>
+    <?php tampil_pesan() ?>
     <div id="nav">
         <div class="head-nav">
             <div class="logo">

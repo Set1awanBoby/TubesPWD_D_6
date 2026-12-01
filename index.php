@@ -2,13 +2,13 @@
 require __DIR__ . "/includes/init.php";
 
 global $koneksi;
-$lokasi = isset($_GET["lokasi"]) ? trim($_GET["lokasi"]) : "";
-$masuk = isset($_GET["masuk"]) ? $_GET["masuk"]  : "";
-$keluar = isset($_GET["keluar"]) ? $_GET["keluar"] : "";
-$tamu = isset($_GET["tamu"]) ? (int)$_GET["tamu"] : 0;
-$urut = isset($_GET["urut"]) ? $_GET["urut"] : "harga";
-$lat = (isset($_GET["lat"]) && is_numeric($_GET["lat"])) ? (float)$_GET["lat"] : null;
-$lng = (isset($_GET["lng"]) && is_numeric($_GET["lng"])) ? (float)$_GET["lng"] : null;
+$lokasi = isset($_GET["lokasi"]) ? trim($_GET["lokasi"]) : ""; // ambil value dari inputan form html id lokasi
+$masuk = isset($_GET["masuk"]) ? $_GET["masuk"]  : ""; // ambil value dari inputan form html id masuk
+$keluar = isset($_GET["keluar"]) ? $_GET["keluar"] : ""; // ambil value dari inputan form html id keluar
+$tamu = isset($_GET["tamu"]) ? (int)$_GET["tamu"] : 0; // ambil value dari inputan form html id tamu
+$urut = isset($_GET["urut"]) ? $_GET["urut"] : "harga"; // ambil value dari inputan form html id urut
+$lat = (isset($_GET["lat"]) && is_numeric($_GET["lat"])) ? (float)$_GET["lat"] : null; // ambil value dari inputan form html id lat 
+$lng = (isset($_GET["lng"]) && is_numeric($_GET["lng"])) ? (float)$_GET["lng"] : null; // ambil value dari inputan form html id lng
 $punya_lokasi = ($lat !== null && $lng !== null);
 
 // menghitung jarak (km) dari posisi kita ke homestay memakai rumus haversine 
@@ -19,7 +19,7 @@ if ($punya_lokasi) {
     $kolom_jarak = "NULL AS jarak";
 }
 
-$where = "WHERE 1=1";
+$where = "WHERE 1=1"; // kondisi selalu true ketika inputan kosong semua
 if ($lokasi != "") {
     $where .= " AND (h.kota LIKE '%$lokasi%' OR h.nama_homestay LIKE '%$lokasi%'
                 OR h.alamat LIKE '%$lokasi%')";
@@ -59,28 +59,33 @@ $jumlah = mysqli_num_rows($result);
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <title>Home - BoBook</title>
-    <link rel="stylesheet" type="text/css" href="assets/css/beranda.css?v=<?php echo time(); ?>" />
-    <link rel="stylesheet" type="text/css" href="assets/css/nav.css?v=<?php echo time(); ?>" />
-    <script src="assets/js/geolocation.js"></script>
+    <link rel="stylesheet" type="text/css" href="<?php echo BASE_URL; ?>/assets/css/beranda.css?v=<?php echo time(); ?>" />
+    <link rel="stylesheet" type="text/css" href="<?php echo BASE_URL; ?>/assets/css/nav.css?v=<?php echo time(); ?>" />
+    <script src="<?php echo BASE_URL; ?>/assets/js/geolocation.js"></script>
 </head>
 
 <body>
+    <!-- untuk tampil pesan di session -->
+    <?php tampil_pesan() ?>
+    <!-- navbar -->
     <div id="nav">
         <div class="head-nav">
             <div class="logo">
                 <a href="index.php">
-                    <img src="assets/img/logo.png" alt="Logo BoBook" />
+                    <img src="<?php echo BASE_URL; ?>/assets/img/logo.png" alt="Logo BoBook" />
                 </a>
             </div>
             <ul class="menu-navigasi">
-                <li><a href="index.php">Beranda</a></li>
+                <li><a href="<?php echo BASE_URL; ?>/index.php">Beranda</a></li>
                 <li><a href="#homestay">HomeStay</a></li>
+
+                <!-- udah login by role -->
                 <?php if (sudah_login() && $_SESSION['role'] == 'user') { ?>
-                    <li><a href="user/reservasi/reservasi.php">Reservasi Saya</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/user/reservasi/reservasi.php">Reservasi Saya</a></li>
                 <?php } ?>
                 <?php if (sudah_login() && $_SESSION['role'] == 'admin') { ?>
                     <li><a href="<?php echo BASE_URL; ?>/admin/dashboard.php">Dashboard</a></li>
-                    <li><a href="<?php echo BASE_URL; ?>/admin/homestay.php">Homestay</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/homestay.php">Kelola Homestay</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/admin/reservasi.php">Reservasi</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/admin/ulasan.php">Ulasan</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/admin/pengguna.php">Pengguna</a></li>
@@ -91,26 +96,29 @@ $jumlah = mysqli_num_rows($result);
                     <li>
                         <a class="profil-link" href="<?php echo BASE_URL; ?>/user/profil.php">
                             <?php if (!empty($_SESSION['foto'])) { ?>
+                                <!-- jika foto ada maka ambil url dari file fisik -->
                                 <img class="avatar" src="<?php echo url_foto("profil", $_SESSION['foto']) ?>" alt="Foto profil" />
                             <?php } else { ?>
+                                <!-- foto profil jika belum ada pakai huruf pertama -->
                                 <span class="avatar avatar-huruf"><?php echo e(strtoupper($_SESSION['nama'][0])); ?></span>
                             <?php } ?>
                             <span><?php echo e($_SESSION['nama']); ?></span>
                         </a>
                     </li>
-                    <li><a class="logout-link" href="auth/logout.php">Keluar</a></li>
+                    <li><a class="logout-link" href="<?php echo BASE_URL; ?>/auth/logout.php">Keluar</a></li>
                 <?php } else { ?>
-                    <li><a href="auth/register.php">Masuk</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/auth/register.php">Masuk</a></li>
                 <?php } ?>
             </ul>
         </div>
     </div>
 
+    <!-- main content -->
     <div id="header1">
         <div class="sub-bagian">
             <h1 class="sub-judul">TEMUKAN TEMPAT ISTIRAHAT YANG TERASA SEPERTI RUMAH</h1>
             <p class="subtitle">Pengalaman menginap yang hangat, nyaman, dan terasa seperti rumah sendiri.</p>
-            <img src="assets/img/Gambar Beranda.png" alt="Homestay Utama BoBook" class="sub-pict" />
+            <img src="<?php echo BASE_URL; ?>/assets/img/Gambar Beranda.png" alt="Homestay Utama BoBook" class="sub-pict" />
         </div>
 
         <h1 class="header-search">Jelajahi homestay<br />nyaman di sekitarmu</h1>
@@ -151,8 +159,7 @@ $jumlah = mysqli_num_rows($result);
         </div>
     </div>
 
-
-    <!-- Homestay Pilihan -->
+    <!-- homestay pilihan -->
     <div class="featured-section">
         <h2>Homestay Pilihan<?php echo $punya_lokasi ? " di sekitar Anda" : ""; ?> (<?php echo $jumlah; ?>)</h2>
         <div class="grid-hasil<?php echo $punya_lokasi ? " dengan-peta" : ""; ?>">
@@ -161,7 +168,7 @@ $jumlah = mysqli_num_rows($result);
                     <p>Tidak ada homestay yang cocok. Coba ubah lokasi, tanggal, atau jumlah penghuni.</p>
                 <?php } ?>
                 <?php
-                // Menerima dan menampilkan data baris demi baris: mysqli_fetch_assoc + while
+                // menerima dan menampilkan data baris demi baris: mysqli_fetch_assoc + while
                 while ($h = mysqli_fetch_assoc($result)) {
                     $q = http_build_query(array(
                         "id" => $h["id_homestay"],
@@ -177,7 +184,7 @@ $jumlah = mysqli_num_rows($result);
                             <?php if ($foto) { ?>
                                 <img src="<?php echo e($foto); ?>" alt="<?php echo e($h["nama_homestay"]); ?>" />
                             <?php } else { ?>
-                                <img src="uploads/homestay/Gambar Beranda 1 .png" alt="<?php echo e($h["nama_homestay"]); ?>" />
+                                <img src="<?php echo BASE_URL; ?>/uploads/homestay/Gambar Beranda 1 .png" alt="<?php echo e($h["nama_homestay"]); ?>" />
                             <?php } ?>
                         </div>
                         <div class="info">
@@ -214,7 +221,7 @@ $jumlah = mysqli_num_rows($result);
 
     <!-- Footer -->
     <div id="footer">
-        <img src="assets/img/logo.png" alt="BoBook Watermark" class="footer-logo" />
+        <img src="<?php echo BASE_URL; ?>/assets/img/logo.png" alt="BoBook Watermark" class="footer-logo" />
         <p class="footer-tagline">Cari Penginapan jadi lebih mudah! Temukan tempat menginap terbaik untuk setiap
             Perjalanan bersama BoBook</p>
     </div>

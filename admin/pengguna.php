@@ -14,24 +14,25 @@ $result = mysqli_query($koneksi, "SELECT * FROM users ORDER BY created_at DESC")
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <title>Admin User - BoBook</title>
-    <link rel="stylesheet" type="text/css" href="../assets/css/nav.css?v=<?php echo time(); ?>" />
-    <link rel="stylesheet" type="text/css" href="../assets/css/admin/pengguna.css?v=<?php echo time(); ?>" />
+    <link rel="stylesheet" type="text/css" href="<?php echo BASE_URL; ?>/assets/css/nav.css?v=<?php echo time(); ?>" />
+    <link rel="stylesheet" type="text/css" href="<?php echo BASE_URL; ?>/assets/css/admin/pengguna.css?v=<?php echo time(); ?>" />
 </head>
 
 <body>
+    <?php tampil_pesan() ?>
     <div id="nav">
         <div class="head-nav">
             <div class="logo">
-                <a href="index.php">
-                    <img src="../assets/img/logo.png" alt="Logo BoBook" />
+                <a href="<?php echo BASE_URL; ?>/index.php">
+                    <img src="<?php echo BASE_URL; ?>/assets/img/logo.png" alt="Logo BoBook" />
                 </a>
             </div>
             <ul class="menu-navigasi">
-                <li><a href="../index.php">Beranda</a></li>
-                <li><a href="../index.php">HomeStay</a></li>
+                <li><a href="<?php echo BASE_URL; ?>/index.php">Beranda</a></li>
+                <li><a href="<?php echo BASE_URL; ?>/index.php">HomeStay</a></li>
                 <?php if (sudah_login() && $_SESSION['role'] == 'admin') { ?>
                     <li><a href="<?php echo BASE_URL; ?>/admin/dashboard.php">Dashboard</a></li>
-                    <li><a href="<?php echo BASE_URL; ?>/admin/homestay.php">Homestay</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/homestay.php">Kelola Homestay</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/admin/reservasi.php">Reservasi</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/admin/ulasan.php">Ulasan</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/admin/pengguna.php">Pengguna</a></li>
@@ -49,9 +50,7 @@ $result = mysqli_query($koneksi, "SELECT * FROM users ORDER BY created_at DESC")
                             <span><?php echo e($_SESSION['nama']); ?></span>
                         </a>
                     </li>
-                    <li><a class="logout-link" href="../auth/logout.php">Keluar</a></li>
-                <?php } else { ?>
-                    <li><a href="auth/register.php">Masuk</a></li>
+                    <li><a class="logout-link" href="<?php echo BASE_URL; ?>/auth/logout.php">Keluar</a></li>
                 <?php } ?>
             </ul>
         </div>

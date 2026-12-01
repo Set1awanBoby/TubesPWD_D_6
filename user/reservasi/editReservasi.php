@@ -7,7 +7,9 @@ global $koneksi;
 $id = isset($_REQUEST["id"]) ? (int)$_REQUEST["id"] : 0;
 $id_user = (int)$_SESSION["id_user"];
 
-// ambil data reservasi milik sendiri yang masih "menunggu"
+// ambil data reservasi milik sendiri yang masih "menunggu"'
+// menggunakan left join karena tidak semua reservasi yang berstatus "menunggu" 
+// sudah memiliki data pembayaran
 $query = "SELECT r.*, h.nama_homestay, p.status_verifikasi AS status_bayar FROM reservasi r
           JOIN homestay h ON h.id_homestay = r.id_homestay
           LEFT JOIN pembayaran p ON p.id_reservasi = r.id_reservasi
@@ -65,27 +67,28 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Edit Reservasi - BoBook</title>
-    <link rel="stylesheet" type="text/css" href="../../assets/css/nav.css?v=<?php echo time(); ?>" />
-    <link rel="stylesheet" type="text/css" href="../../assets/css/editReservasi.css?v=<?php echo time(); ?>" />
+    <link rel="stylesheet" type="text/css" href="<?php echo BASE_URL; ?>/assets/css/nav.css?v=<?php echo time(); ?>" />
+    <link rel="stylesheet" type="text/css" href="<?php echo BASE_URL; ?>/assets/css/editReservasi.css?v=<?php echo time(); ?>" />
 </head>
 
 <body>
+    <?php tampil_pesan() ?>
     <div id="nav">
         <div class="head-nav">
             <div class="logo">
-                <a href="../../index.php">
-                    <img src="../../assets/img/logo.png" alt="Logo BoBook" />
+                <a href="<?php echo BASE_URL; ?>/index.php">
+                    <img src="<?php echo BASE_URL; ?>/assets/img/logo.png" alt="Logo BoBook" />
                 </a>
             </div>
             <ul class="menu-navigasi">
-                <li><a href="../../index.php">Beranda</a></li>
-                <li><a href="../../index.php">HomeStay</a></li>
+                <li><a href="<?php echo BASE_URL; ?>/index.php">Beranda</a></li>
+                <li><a href="<?php echo BASE_URL; ?>/index.php">HomeStay</a></li>
                 <?php if (sudah_login() && $_SESSION['role'] == 'user') { ?>
-                    <li><a href="reservasi.php">Reservasi Saya</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/user/reservasi/reservasi.php">Reservasi Saya</a></li>
                 <?php } ?>
                 <?php if (sudah_login() && $_SESSION['role'] == 'admin') { ?>
                     <li><a href="<?php echo BASE_URL; ?>/admin/dashboard.php">Dashboard</a></li>
-                    <li><a href="<?php echo BASE_URL; ?>/admin/homestay.php">Homestay</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/homestay.php">Kelola Homestay</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/admin/reservasi.php">Reservasi</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/admin/ulasan.php">Ulasan</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/admin/pengguna.php">Pengguna</a></li>
@@ -100,7 +103,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <span class="sembunyi-hp"><?php echo e($_SESSION['nama']); ?></span>
                     </a>
                 </li>
-                <li><a class="logout-link" href="../../auth/logout.php">Keluar</a></li>
+                <li><a class="logout-link" href="<?php echo BASE_URL; ?>/auth/logout.php">Keluar</a></li>
             </ul>
         </div>
     </div>

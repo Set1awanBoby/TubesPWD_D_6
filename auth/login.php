@@ -30,6 +30,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             } else {
                 header("Location: " . BASE_URL . "/index.php");
             }
+            set_pesan("Login Berhasil !");
             exit;
         }
     }
@@ -47,6 +48,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 </head>
 
 <body>
+    <?php tampil_pesan() ?>
     <div id="nav">
         <div class="head-nav">
             <div class="logo">

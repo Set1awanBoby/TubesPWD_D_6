@@ -14,24 +14,26 @@ $result = mysqli_query($koneksi, "SELECT * FROM homestay ORDER BY id_homestay DE
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <title>Admin Homestay - BoBook</title>
-    <link rel="stylesheet" type="text/css" href="../assets/css/nav.css?v=<?php echo time(); ?>" />
-    <link rel="stylesheet" type="text/css" href="../assets/css/admin/homestay.css?v=<?php echo time(); ?>" />
+    <link rel="stylesheet" type="text/css" href="<?php echo BASE_URL; ?>/assets/css/nav.css?v=<?php echo time(); ?>" />
+    <link rel="stylesheet" type="text/css" href="<?php echo BASE_URL; ?>/assets/css/admin/homestay.css?v=<?php echo time(); ?>" />
+    <script type="text/javascript" src="<?php echo BASE_URL; ?>/assets/js/script.js?v=<?php echo time(); ?>"></script>
 </head>
 
 <body>
+    <?php tampil_pesan() ?>
     <div id="nav">
         <div class="head-nav">
             <div class="logo">
-                <a href="index.php">
-                    <img src="../assets/img/logo.png" alt="Logo BoBook" />
+                <a href="<?php echo BASE_URL; ?>/index.php">
+                    <img src="<?php echo BASE_URL; ?>/assets/img/logo.png" alt="Logo BoBook" />
                 </a>
             </div>
             <ul class="menu-navigasi">
-                <li><a href="../index.php">Beranda</a></li>
-                <li><a href="../index.php">HomeStay</a></li>
+                <li><a href="<?php echo BASE_URL; ?>/index.php">Beranda</a></li>
+                <li><a href="<?php echo BASE_URL; ?>/index.php">HomeStay</a></li>
                 <?php if (sudah_login() && $_SESSION['role'] == 'admin') { ?>
                     <li><a href="<?php echo BASE_URL; ?>/admin/dashboard.php">Dashboard</a></li>
-                    <li><a href="<?php echo BASE_URL; ?>/admin/homestay.php">Homestay</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/homestay.php">Kelola Homestay</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/admin/reservasi.php">Reservasi</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/admin/ulasan.php">Ulasan</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/admin/pengguna.php">Pengguna</a></li>
@@ -49,9 +51,7 @@ $result = mysqli_query($koneksi, "SELECT * FROM homestay ORDER BY id_homestay DE
                             <span><?php echo e($_SESSION['nama']); ?></span>
                         </a>
                     </li>
-                    <li><a class="logout-link" href="../auth/logout.php">Keluar</a></li>
-                <?php } else { ?>
-                    <li><a href="auth/register.php">Masuk</a></li>
+                    <li><a class="logout-link" href="<?php echo BASE_URL; ?>/auth/logout.php">Keluar</a></li>
                 <?php } ?>
             </ul>
         </div>
@@ -71,9 +71,13 @@ $result = mysqli_query($koneksi, "SELECT * FROM homestay ORDER BY id_homestay DE
                 <th>Koordinat</th>
                 <th>Aksi</th>
             </tr>
-            <?php while ($h = mysqli_fetch_array($result, MYSQLI_ASSOC)): $foto = url_foto("homestay", $h["foto_utama"]); ?>
+            <?php while ($h = mysqli_fetch_assoc($result)) {
+                $foto = url_foto("homestay", $h["foto_utama"]); ?>
                 <tr>
-                    <td><?php if ($foto): ?><img src="<?php echo e($foto); ?>" alt="" width="60" /><?php endif; ?></td>
+                    <td><?php if ($foto) { ?>
+                            <img src="<?php echo e($foto); ?>" alt="" width="60" />
+                        <?php } ?>
+                    </td>
                     <td><?php echo e($h["nama_homestay"]); ?></td>
                     <td><?php echo e($h["kota"]); ?></td>
                     <td><?php echo e($h["kapasitas_min"]); ?>-<?php echo e($h["kapasitas_maks"]); ?></td>
@@ -82,13 +86,23 @@ $result = mysqli_query($koneksi, "SELECT * FROM homestay ORDER BY id_homestay DE
                     <td class="kecil"><?php echo e($h["latitude"]); ?>, <?php echo e($h["longitude"]); ?></td>
                     <td>
                         <a class="tombol tombol-kecil tombol-garis" href="homestay_form.php?id=<?php echo e($h["id_homestay"]); ?>">Ubah</a>
-                        <form class="inline" method="post" action="homestay_hapus.php" onsubmit="return confirm('Hapus homestay ini?');">
+                        <form class="inline" method="post" action="homestay_hapus.php" onsubmit="return konfirmasiForm(event, this);">
                             <input type="hidden" name="id" value="<?php echo e($h["id_homestay"]); ?>" />
                             <button type="submit" class="tombol-kecil tombol-bahaya">Hapus</button>
                         </form>
                     </td>
                 </tr>
-            <?php endwhile; ?>
+            <?php } ?>
         </table>
+    </div>
+
+    <div id="dialog-konfirmasi" class="dialog-overlay" style="display: none;">
+        <div class="dialog-kotak">
+            <p id="dialog-teks">Apakah Anda yakin?</p>
+            <div class="dialog-aksi">
+                <button type="button" class="tombol-bahaya" onclick="lanjutSubmit()">Ya, Hapus</button>
+                <button type="button" class="tombol-garis" onclick="tutupModal()">Batal</button>
+            </div>
+        </div>
     </div>
 </body>

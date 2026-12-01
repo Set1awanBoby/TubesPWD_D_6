@@ -7,29 +7,28 @@
 body {
     font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #EAEAEA;
-    color: #5B381E;
+    color: #2B2B2B;
     line-height: 1.5;
     min-height: 100vh;
 }
 
-ul {
-    list-style: none;
-}
-
 .bukti {
-    max-width: 480px;
-    margin: 0 auto;
+    width: 100%;
+    max-width: 540px;
+    margin: 20px auto;
     background-color: #FFFFFF;
-    box-shadow: 0 0 24px rgba(0, 0, 0, 0.08);
+    border-radius: 20px;
+    border: 1px solid #E5DFD7;
+    box-shadow: 0 10px 30px rgba(91, 56, 30, 0.08);
+    overflow: hidden;
 }
 
 .bukti-bagian {
-    padding: 20px 18px;
+    padding: 18px 24px;
 }
 
-/* bagian berlatar abu-abu dan putih selang-seling seperti desain */
 .bukti-abu {
-    background-color: #E8E8E8;
+    background-color: #F5F2EE;
 }
 
 .bukti-putih {
@@ -37,190 +36,178 @@ ul {
 }
 
 .bukti-judul {
-    font-size: 20px;
-    font-weight: 600;
+    font-size: 21px;
+    font-weight: 700;
     color: #5B381E;
-    line-height: 1.3;
+    margin-bottom: 4px;
 }
 
 .bukti-sub {
-    font-size: 11px;
-    color: #432814;
-    margin-top: 2px;
-    margin-bottom: 12px;
-}
-
-.bukti-foto {
-    display: block;
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-    border-radius: 18px;
-}
-
-.bukti-foto-kosong {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #D6CFC6;
+    font-size: 12.5px;
     color: #7A746E;
-    font-size: 14px;
+    margin-bottom: 20px;
 }
 
 .bukti-nama {
     font-size: 20px;
-    font-weight: 600;
+    font-weight: 700;
     color: #5B381E;
-    margin-top: 14px;
+    margin-bottom: 4px;
 }
 
 .bukti-lokasi {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
-    margin-top: 12px;
-    font-size: 13px;
+    gap: 6px;
+    font-size: 13.5px;
     font-weight: 500;
-    color: #432814;
+    color: #5C5854;
 }
 
 .ikon {
     width: 16px;
     height: 16px;
+    color: #5B381E;
     flex-shrink: 0;
-    color: #5C5854;
 }
 
-/* Garis putus-putus pemisah */
 .garis-putus {
     border: 0;
-    border-top: 1px dashed #FFFFFF;
-    margin: 16px 0;
+    border-top: 1px dashed #D5CEC4;
+    margin: 18px 0;
 }
 
 .bukti-tanggal {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    gap: 16px;
 }
 
 .bukti-tanggal .label {
-    font-size: 13px;
-    color: #7A5C48;
+    font-size: 12px;
+    color: #7A746E;
+    margin-bottom: 3px;
 }
 
 .bukti-tanggal .nilai {
-    font-size: 13px;
-    font-weight: 600;
-    color: #432814;
+    font-size: 14px;
+    font-weight: 700;
+    color: #2B2B2B;
 }
 
 .bukti-tanggal .jam {
-    font-size: 13px;
-    color: #7A5C48;
-    margin-top: 6px;
+    font-size: 12.5px;
+    color: #7A746E;
+    margin-top: 2px;
 }
 
 .bukti-baris {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    font-size: 13px;
-    padding: 3px 0;
+    align-items: center;
+    font-size: 13.5px;
+    margin-bottom: 8px;
+}
+
+.bukti-baris:last-child {
+    margin-bottom: 0;
 }
 
 .bukti-baris .label {
-    color: #7A5C48;
+    color: #6B655F;
 }
 
 .bukti-baris .nilai {
     font-weight: 600;
-    color: #432814;
-    text-align: right;
+    color: #2B2B2B;
 }
 
 .bukti-kode {
     text-align: center;
-    padding: 28px 18px;
+    border-top: 1px solid #EAE5DE;
+    border-bottom: 1px solid #EAE5DE;
 }
 
 .bukti-kode .label {
-    font-size: 13px;
-    color: #7A5C48;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #7A746E;
 }
 
 .bukti-kode .kode {
-    font-size: 28px;
+    font-size: 32px;
     font-weight: 700;
     color: #5B381E;
-    letter-spacing: 0.5px;
-    margin: 22px 0;
-    word-break: break-all;
+    letter-spacing: 1.5px;
+    margin: 6px 0;
 }
 
 .bukti-kode .petunjuk {
-    font-size: 13px;
-    color: #7A5C48;
+    font-size: 12.5px;
+    color: #7A746E;
+    margin-bottom: 14px;
 }
 
 .bukti-status {
     display: inline-block;
-    margin-top: 14px;
-    padding: 3px 12px;
-    border-radius: 14px;
+    padding: 4px 16px;
+    border-radius: 20px;
     font-size: 12px;
     font-weight: 600;
-    background-color: #FFFFFF;
+    background-color: #EFE7DF;
     color: #5B381E;
-    border: 1px solid #D6CFC6;
 }
 
-.bukti-status.status-dikonfirmasi {
-    background-color: #F1F7F2;
-    color: #276336;
-    border-color: #C6E0CC;
+.status-menunggu {
+    background-color: #FEF5E7;
+    color: #9A6314;
+    border: 1px solid #F5D9A8;
 }
 
-.bukti-status.status-dibatalkan {
+.status-dikonfirmasi,
+.status-selesai {
+    background-color: #EDF7F0;
+    color: #246838;
+    border: 1px solid #BCE2C7;
+}
+
+.status-dibatalkan,
+.status-ditolak {
     background-color: #FDF2F0;
     color: #9E3323;
-    border-color: #F3C6BE;
+    border: 1px solid #F3C6BE;
 }
 
 .bukti-rincian h3,
 .bukti-info h3 {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
-    color: #432814;
-    margin-bottom: 6px;
-}
-
-.bukti-rincian .bukti-baris .nilai {
-    font-weight: 600;
+    color: #5B381E;
+    margin-bottom: 14px;
 }
 
 .bukti-rincian hr {
     border: 0;
-    border-top: 1px solid #D6CFC6;
-    margin: 8px 0;
-}
-
-.bukti-rincian .total {
-    font-weight: 700;
+    border-top: 1px solid #E5DFD7;
+    margin: 12px 0;
 }
 
 .bukti-rincian .total .label,
 .bukti-rincian .total .nilai {
-    color: #432814;
+    font-size: 15px;
     font-weight: 700;
+    color: #5B381E;
 }
 
-.bukti-info h3 {
-    font-size: 16px;
-    font-weight: 600;
-    color: #5B381E;
-    margin-bottom: 10px;
+.bukti-info {
+    border-top: 1px solid #EAE5DE;
+}
+
+.bukti-info ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .bukti-info li {
@@ -228,106 +215,82 @@ ul {
     align-items: center;
     gap: 10px;
     font-size: 13px;
-    color: #5B381E;
-    margin-bottom: 6px;
+    color: #5C5854;
 }
 
 .bukti-penutup {
+    padding: 24px 30px 16px 30px;
     text-align: center;
-    padding: 24px 18px 28px;
-    font-size: 12px;
-    color: #432814;
+    font-size: 12.5px;
+    color: #7A746E;
+    line-height: 1.6;
 }
 
 .bukti-aksi {
-    text-align: center;
-    padding: 0 18px 24px;
+    padding: 0 30px 30px 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.bukti-aksi a,
+.bukti-aksi button {
+    height: 42px;
+    padding: 0 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 22px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
 }
 
 .bukti-aksi a {
-    display: inline-block;
-    padding: 9px 22px;
-    border-radius: 20px;
     background-color: #5B381E;
     color: #FFFFFF;
-    font-size: 13px;
-    font-weight: 500;
-    text-decoration: none;
-    transition: background-color 0.2s ease;
+    border: 1px solid #5B381E;
 }
 
 .bukti-aksi a:hover {
     background-color: #432814;
+    border-color: #432814;
 }
 
-.pesan {
-    padding: 11px 14px;
-    border-radius: 10px;
-    font-size: 13px;
-    margin-bottom: 14px;
-}
-
-.pesan-error {
-    background-color: #FDF2F0;
-    color: #9E3323;
-    border: 1px solid #F3C6BE;
-}
-
-.pesan-sukses {
-    background-color: #F1F7F2;
-    color: #276336;
-    border: 1px solid #C6E0CC;
-}
-
-.tombol-garis {
+.bukti-aksi .tombol-garis {
     background-color: #FFFFFF;
-    border: 1px solid #B8B0A6;
     color: #5C5854;
+    border: 1px solid #B8B0A6;
 }
 
-.tombol-garis:hover {
+.bukti-aksi .tombol-garis:hover {
     background-color: #FAF8F5;
     border-color: #5B381E;
     color: #5B381E;
 }
 
-.tombol,
-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #5B381E;
-    color: #FFFFFF;
-    border: 1px solid #5B381E;
-    padding: 8px 24px;
-    border-radius: 22px;
-    cursor: pointer;
-    text-decoration: none;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    transition: background-color 0.2s ease, transform 0.15s ease;
-}
-
-.tombol:hover,
-button:hover {
-    background-color: #432814;
-    border-color: #432814;
-}
-
-
 @media print {
-
     #nav,
+    #footer,
     .bukti-aksi {
-        display: none;
+        display: none !important;
     }
 
     body {
         background-color: #FFFFFF;
+        padding: 0;
+        margin: 0;
     }
 
     .bukti {
+        max-width: 100%;
         box-shadow: none;
+        border: 1px solid #D5CEC4;
+        margin: 0 auto;
     }
 }

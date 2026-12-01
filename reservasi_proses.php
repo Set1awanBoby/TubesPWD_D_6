@@ -89,7 +89,7 @@ if ($bentrok["n"] > 0) {
     gagal("Maaf, homestay sudah dipesan pada tanggal tersebut. Silakan pilih tanggal lain.", $kembali);
 }
 
-// Buat kode reservasi unik, contoh: BB-20261124-K7Q2
+// Buat kode reservasi unik, contoh: BB-20261124
 $kode = "";
 do {
     $kode = kode_reservasi($_SESSION["id_user"]);

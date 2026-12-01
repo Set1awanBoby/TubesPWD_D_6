@@ -28,24 +28,26 @@ $result = mysqli_query($koneksi, $query);
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <title>Data Reservasi - BoBook</title>
-    <link rel="stylesheet" type="text/css" href="../assets/css/nav.css?v=<?php echo time(); ?>" />
-    <link rel="stylesheet" type="text/css" href="../assets/css/admin/reservasi.css?v=<?php echo time(); ?>" />
+    <link rel="stylesheet" type="text/css" href="<?php echo BASE_URL; ?>/assets/css/nav.css?v=<?php echo time(); ?>" />
+    <link rel="stylesheet" type="text/css" href="<?php echo BASE_URL; ?>/assets/css/admin/reservasi.css?v=<?php echo time(); ?>" />
+    <script type="text/javascript" src="<?php echo BASE_URL; ?>/assets/js/script.js?v=<?php echo time(); ?>"></script>
 </head>
 
 <body>
+    <?php tampil_pesan() ?>
     <div id="nav">
         <div class="head-nav">
             <div class="logo">
-                <a href="index.php">
-                    <img src="../assets/img/logo.png" alt="Logo BoBook" />
+                <a href="<?php echo BASE_URL; ?>/index.php">
+                    <img src="<?php echo BASE_URL; ?>/assets/img/logo.png" alt="Logo BoBook" />
                 </a>
             </div>
             <ul class="menu-navigasi">
-                <li><a href="../index.php">Beranda</a></li>
-                <li><a href="../index.php">HomeStay</a></li>
+                <li><a href="<?php echo BASE_URL; ?>/index.php">Beranda</a></li>
+                <li><a href="<?php echo BASE_URL; ?>/index.php">HomeStay</a></li>
                 <?php if (sudah_login() && $_SESSION['role'] == 'admin') { ?>
                     <li><a href="<?php echo BASE_URL; ?>/admin/dashboard.php">Dashboard</a></li>
-                    <li><a href="<?php echo BASE_URL; ?>/admin/homestay.php">Homestay</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/homestay.php">Kelola Homestay</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/admin/reservasi.php">Reservasi</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/admin/ulasan.php">Ulasan</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/admin/pengguna.php">Pengguna</a></li>
@@ -63,9 +65,7 @@ $result = mysqli_query($koneksi, $query);
                             <span><?php echo e($_SESSION['nama']); ?></span>
                         </a>
                     </li>
-                    <li><a class="logout-link" href="../auth/logout.php">Keluar</a></li>
-                <?php } else { ?>
-                    <li><a href="auth/register.php">Masuk</a></li>
+                    <li><a class="logout-link" href="<?php echo BASE_URL; ?>/auth/logout.php">Keluar</a></li>
                 <?php } ?>
             </ul>
         </div>
@@ -132,7 +132,7 @@ $result = mysqli_query($koneksi, $query);
                                         <button type="submit" class="tombol-kecil tombol-bahaya">Tolak bayar</button>
                                     </form>
                                 <?php } ?>
-                                <form class="inline" method="post" action="reservasi_status.php" onsubmit="return confirm('Batalkan reservasi ini?');">
+                                <form class="inline" method="post" action="reservasi_status.php" onsubmit="return konfirmasiForm(event, this);">
                                     <input type="hidden" name="id" value="<?php echo e($r["id_reservasi"]); ?>" />
                                     <input type="hidden" name="status" value="dibatalkan" />
                                     <button type="submit" class="tombol-kecil tombol-bahaya">Batalkan</button>
@@ -144,4 +144,14 @@ $result = mysqli_query($koneksi, $query);
             </table>
         </div>
     <?php } ?>
+
+    <div id="dialog-konfirmasi" class="dialog-overlay" style="display: none;">
+        <div class="dialog-kotak">
+            <p id="dialog-teks">Apakah Anda yakin?</p>
+            <div class="dialog-aksi">
+                <button type="button" class="tombol-bahaya" onclick="lanjutSubmit()">Ya, Hapus</button>
+                <button type="button" class="tombol-garis" onclick="tutupModal()">Batal</button>
+            </div>
+        </div>
+    </div>
 </body>

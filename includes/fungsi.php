@@ -26,27 +26,39 @@ function tampil_pesan()
     if (isset($_SESSION["pesan"])) {
         $p = $_SESSION["pesan"];
         unset($_SESSION["pesan"]);
-        echo '<div class="pesan pesan-' . e($p["jenis"]) . '">' . e($p["teks"]) . '</div>';
+        echo '<div id="flash-pesan" class="flash-modal flash-' . e($p["jenis"]) . '">' . e($p["teks"]) . '</div>';
+        echo '<script src="/TubesPWD_D_6/assets/js/script.js"></script>'; // ini script untuk menghilangkan teks session setelah beberapa detik tampil
     }
 }
 
 // Mengubah rating (misal 4.5) menjadi teks bintang, contoh: ★★★★☆
 function bintang($rating)
 {
-    $penuh = (int)round((float)$rating);
-    $penuh = max(0, min(5, $penuh));
-    return str_repeat("★", $penuh) . str_repeat("☆", 5 - $penuh) . " (" . number_format((float)$rating, 1) . ")";
+    // Bulatkan angka rating (misal: 3.7 menjadi 3)
+    $jumlah_bintang = floor($rating);
+    $hasil = "";
+
+    // Ulangi dari 1 sampai 5 untuk menggambar bintang
+    for ($i = 1; $i <= 5; $i++) {
+        if ($i <= $jumlah_bintang) {
+            $hasil .= "★"; // Tambah bintang penuh
+        } else {
+            $hasil .= "☆"; // Tambah bintang kosong
+        }
+    }
+
+    return $hasil . " (" . number_format($rating, 1) . ")"; // number formatnya untuk menambah 1 angka dibelakang koma ibarat %.1f
 }
 
 function sudah_login()
 {
-    return isset($_SESSION["id_user"]);
+    return isset($_SESSION["id_user"]); // apakah id_user null tidak
 }
 
 function wajib_login()
 {
     if (!sudah_login()) {
-        header("Location: " . BASE_URL . "/auth/login.php");
+        header("Location: " . BASE_URL . "/auth/login.php"); // direct ke login page
         exit;
     }
 }
@@ -55,7 +67,7 @@ function wajib_admin()
 {
     wajib_login();
     if ($_SESSION["role"] != "admin") {
-        header("Location: " . BASE_URL . "/index.php");
+        header("Location: " . BASE_URL . "/index.php"); // direct ke home page
         exit;
     }
 }
@@ -77,7 +89,7 @@ function simpan_foto($berkas, $folder, $awalan)
         return array(null, "Foto harus berformat JPG atau PNG.");
     }
     $nama = $awalan . "." . $boleh[$info["mime"]]; // membuat nama file baru agar unique
-    // dengan user + %id . "_" . time() detik waktu saat ini . "_" . angka random 100 sampai 999 . "." ekstensi file (.jpg) 
+    // dengan user + %id . "." . ekstensi file (.jpg) 
 
     $tujuan = __DIR__ . "/../uploads/" . $folder . "/" . $nama; // directory lengkap file akan disimpan
     if (!move_uploaded_file($berkas["tmp_name"], $tujuan)) { // memindahkan file sementara ke directory tujuan
@@ -130,12 +142,13 @@ function hitung_malam($masuk, $keluar)
 function rupiah($angka)
 {
     return "Rp " . number_format((float)$angka, 0, ",", ".");
+    // 0 angka belakang koma. "," untuk pemisah desimal. "." untuk pemisah ribuan 300000 -> 300.000
 }
 
 function format_jarak($km)
 {
     // sprintf("%.1F", $km): Membulatkan angka menjadi 1 angka desimal dengan pemisah titik (contoh: 2.3489 menjadi "2.3").
-    return sprintf("%.1F", $km) . " km";
+    return sprintf("%.1f", $km) . " km";
 }
 
 function tanggal_indo($tgl)
@@ -195,16 +208,18 @@ function label_bayar($status)
 function boleh_ulasan($status, $tgl_checkout)
 {
     return $status == "dikonfirmasi" && $tgl_checkout <= date("Y-m-d");
+    // true or false
+    // true ketika sudah dikonfrim dan tgl checkout sudah lewat
 }
 
 function kode_reservasi($id_user)
 {
     global $koneksi;
     do {
-        $kode = "BB-" . $id_user . mt_rand(10000, 99999);
+        $kode = "BB-" . $id_user . mt_rand(10000, 99999); // menggabungkan BB- dengan id_user dan angka random dari 10000 sampai 99999
         $result = mysqli_query($koneksi, "SELECT id_reservasi FROM reservasi WHERE kode_reservasi='$kode'");
-    } while (mysqli_num_rows($result) > 0);
-    return $kode;
+    } while (mysqli_num_rows($result) > 0); // ulangi jika ada yang sama pada database
+    return $kode; // kembalikan kode tersebut
 }
 
 function daftar_metode_bayar()
@@ -233,7 +248,7 @@ function homestay_tersedia($id_homestay, $masuk, $keluar, $kecuali = 0)
     $id_homestay = (int)$id_homestay;
     $kecuali = (int)$kecuali;
     $query = "SELECT id_reservasi FROM reservasi
-              WHERE id_homestay='$id_homestay' AND status <> 'dibatalkan'
+              WHERE id_homestay ='$id_homestay' AND status <> 'dibatalkan'
               AND id_reservasi <> '$kecuali'
               AND tgl_checkin < '$keluar' AND tgl_checkout > '$masuk'";
     $result = mysqli_query($koneksi, $query);

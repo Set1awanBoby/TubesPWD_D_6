@@ -50,6 +50,14 @@ $stmt2 = mysqli_prepare($koneksi, "SELECT AVG(u.rating) AS rata, COUNT(*) AS jum
 mysqli_stmt_bind_param($stmt2, "i", $id);
 mysqli_stmt_execute($stmt2);
 $rating = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt2));
+
+$query = "SELECT ul.rating, ul.komentar, ul.created_at, u.nama_lengkap
+          FROM ulasan ul
+          JOIN reservasi r ON r.id_reservasi = ul.id_reservasi
+          JOIN users u ON u.id_user = r.id_user
+          WHERE r.id_homestay='$id' ORDER BY ul.created_at DESC LIMIT 10";
+$daftar_ulasan = mysqli_query($koneksi, $query);
+
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="id" lang="id">
@@ -57,29 +65,30 @@ $rating = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt2));
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <title><?php echo e($h["nama_homestay"]); ?> - BoBook</title>
-    <link rel="stylesheet" type="text/css" href="assets/css/beranda.css?v=<?php echo time(); ?>" />
-    <link rel="stylesheet" type="text/css" href="assets/css/detail.css?v=<?php echo time(); ?>" />
-    <link rel="stylesheet" type="text/css" href="assets/css/nav.css?v=<?php echo time(); ?>" />
+    <link rel="stylesheet" type="text/css" href="<?php echo BASE_URL; ?>/assets/css/beranda.css?v=<?php echo time(); ?>" />
+    <link rel="stylesheet" type="text/css" href="<?php echo BASE_URL; ?>/assets/css/detail.css?v=<?php echo time(); ?>" />
+    <link rel="stylesheet" type="text/css" href="<?php echo BASE_URL; ?>/assets/css/nav.css?v=<?php echo time(); ?>" />
 </head>
 
 <body>
+    <?php tampil_pesan() ?>
     <!-- NAVBAR -->
     <div id="nav">
         <div class="head-nav">
             <div class="logo">
-                <a href="index.php">
-                    <img src="assets/img/logo.png" alt="Logo BoBook" />
+                <a href="<?php echo BASE_URL; ?>/index.php">
+                    <img src="<?php echo BASE_URL; ?>/assets/img/logo.png" alt="Logo BoBook" />
                 </a>
             </div>
             <ul class="menu-navigasi">
-                <li><a href="index.php">Beranda</a></li>
-                <li><a href="#homestay">HomeStay</a></li>
+                <li><a href="<?php echo BASE_URL; ?>/index.php">Beranda</a></li>
+                <li><a href="<?php echo BASE_URL; ?>/index.php">HomeStay</a></li>
                 <?php if (sudah_login() && $_SESSION['role'] == 'user') { ?>
-                    <li><a href="user/reservasi/reservasi.php">Reservasi Saya</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/user/reservasi/reservasi.php">Reservasi Saya</a></li>
                 <?php } ?>
                 <?php if (sudah_login() && $_SESSION['role'] == 'admin') { ?>
                     <li><a href="<?php echo BASE_URL; ?>/admin/dashboard.php">Dashboard</a></li>
-                    <li><a href="<?php echo BASE_URL; ?>/admin/homestay.php">Homestay</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/homestay.php">Kelola Homestay</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/admin/reservasi.php">Reservasi</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/admin/ulasan.php">Ulasan</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/admin/pengguna.php">Pengguna</a></li>
@@ -97,9 +106,9 @@ $rating = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt2));
                             <span><?php echo e($_SESSION['nama']); ?></span>
                         </a>
                     </li>
-                    <li><a class="logout-link" href="auth/logout.php">Keluar</a></li>
+                    <li><a class="logout-link" href="<?php echo BASE_URL; ?>/auth/logout.php">Keluar</a></li>
                 <?php } else { ?>
-                    <li><a href="auth/register.php">Masuk</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/auth/register.php">Masuk</a></li>
                 <?php } ?>
             </ul>
         </div>
@@ -109,18 +118,21 @@ $rating = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt2));
         <!-- JUDUL + LOKASI -->
         <div class="detail-judul">
             <h1><?php echo e($h["nama_homestay"]); ?></h1>
-            <span class="lokasi">&#128205; <?php echo e($h["kota"]); ?></span>
         </div>
 
-        <!-- GALERI FOTO -->
+        <!-- FOTO UTAMA + PETA LOKASI BERDAMPINGAN -->
         <div class="galeri">
             <?php if ($foto) { ?>
                 <img class="galeri-besar" src="<?php echo e($foto); ?>" alt="Foto utama" />
             <?php } else { ?>
                 <div class="galeri-besar foto-kosong">Belum ada foto</div>
             <?php } ?>
-            <div class="galeri-kecil foto-kosong">Foto 2</div>
-            <div class="galeri-kecil foto-kosong">Foto 3</div>
+
+            <div class="galeri-peta">
+                <h2>Lokasi</h2>
+                <iframe title="Peta homestay" class="detail-peta"
+                    src="https://maps.google.com/maps?q=<?php echo e($h["latitude"]); ?>,<?php echo e($h["longitude"]); ?>&amp;z=15&amp;output=embed"></iframe>
+            </div>
         </div>
 
         <div class="detail-grid">
@@ -128,7 +140,7 @@ $rating = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt2));
             <div class="detail-info">
                 <h2><?php echo e($h["nama_homestay"]); ?></h2>
                 <p class="rating">
-                    &#9733; <?php echo $rating["jumlah"] > 0 ? number_format($rating["rata"], 2) : "Belum ada rating"; ?>
+                    &#9733; <?php echo $rating["jumlah"] > 0 ? number_format($rating["rata"], 1) : "Belum ada rating"; ?>
                     (<?php echo e($rating["jumlah"]); ?> ulasan)
                 </p>
                 <hr />
@@ -182,7 +194,7 @@ $rating = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt2));
                             <button type="submit">Pesan sekarang</button>
                         </form>
                     <?php } else { ?>
-                        <p><a class="tombol" href="auth/login.php">Masuk dulu untuk memesan</a></p>
+                        <p><a class="tombol" href="<?php echo BASE_URL; ?>/auth/login.php">Masuk dulu untuk memesan</a></p>
                     <?php } ?>
                 <?php } else { ?>
                     <p class="kecil">Isi tanggal check-in dan check-out lalu klik &quot;Hitung total&quot;.</p>
@@ -190,27 +202,23 @@ $rating = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt2));
             </div>
         </div>
 
-        <!-- PETA LOKASI -->
-        <h2>Lokasi</h2>
-        <iframe title="Peta homestay" class="detail-peta"
-            src="https://maps.google.com/maps?q=<?php echo e($h["latitude"]); ?>,<?php echo e($h["longitude"]); ?>&amp;z=15&amp;output=embed"></iframe>
-
-        <!-- REKOMENDASI WISATA (sementara statis) -->
-        <h2>Rekomendasi Wisata</h2>
-        <div class="wisata">
-            <div class="wisata-kartu">
-                <div class="foto-kosong"></div>
-                <p>Telogo Putri</p>
-            </div>
-            <div class="wisata-kartu">
-                <div class="foto-kosong"></div>
-                <p>Lava Tour</p>
-            </div>
-            <div class="wisata-kartu">
-                <div class="foto-kosong"></div>
-                <p>Museum Merapi</p>
-            </div>
-        </div>
+        <h3>Ulasan tamu</h3>
+        <?php if ($rating["jumlah"] == 0) { ?>
+            <p class="kecil">Belum ada ulasan untuk homestay ini.</p>
+        <?php } else { ?>
+            <p><span class="bintang"><?php echo bintang(round($rating["rata"])); ?></span>
+                <strong><?php echo number_format($rating["rata"], 1); ?></strong> dari 5.0 (<?php echo e($rating["jumlah"]); ?> ulasan)
+            </p>
+            <?php while ($u = mysqli_fetch_assoc($daftar_ulasan)) { ?>
+                <div class="ulasan-item">
+                    <span class="bintang"><?php echo bintang($u["rating"]); ?></span>
+                    <strong><?php echo e($u["nama_lengkap"]); ?></strong> <span class="kecil"> - <?php echo tanggal_indo($u["created_at"]); ?></span>
+                    <?php if ($u["komentar"] != "") { ?>
+                        <p><?php echo nl2br(e($u["komentar"])); ?></p>
+                    <?php } ?>
+                </div>
+            <?php } ?>
+        <?php } ?>
     </div>
 </body>
 

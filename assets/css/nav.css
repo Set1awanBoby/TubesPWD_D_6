@@ -93,3 +93,71 @@
     color: #FFFFFF !important;
     border-color: #8A4A3A;
 }
+
+.flash-modal {
+    position: fixed !important;
+    top: 100px !important; /* Pas di bawah navbar atas */
+    right: 24px !important; /* Merapat ke kanan dengan jarak aman */
+    left: auto !important;
+    transform: none !important;
+    z-index: 99999 !important;
+    padding: 14px 22px;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 500;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transition: opacity 0.5s ease;
+    max-width: 350px;
+}
+
+.flash-sukses {
+    background-color: #28a745;
+}
+
+.flash-error {
+    background-color: #dc3545;
+}
+
+.flash-peringatan {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.dialog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+}
+
+.dialog-kotak {
+    background: #fff;
+    padding: 24px 28px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 360px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+    animation: munculModal 0.2s ease;
+}
+
+.dialog-kotak p  { 
+    padding: 0px !important;
+    border: none !important;
+    margin: 0 0 20px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #2b211a;
+}
+
+.dialog-aksi {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}

@@ -4,7 +4,7 @@ require_once __DIR__ . "/../../includes/init.php";
 wajib_login();
 
 global $koneksi;
-$id_user = (int)$_SESSION["id_user"];
+$id_user = $_SESSION["id_user"]; // ambil id_user dari session
 $query = "SELECT r.*, h.nama_homestay, h.kota, p.status_verifikasi AS status_bayar,
                  ul.rating AS rating_ulasan
           FROM reservasi r JOIN homestay h ON h.id_homestay = r.id_homestay
@@ -20,27 +20,29 @@ $result = mysqli_query($koneksi, $query);
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <title>Reservasi Saya - BoBook</title>
-    <link rel="stylesheet" type="text/css" href="../../assets/css/reservasi.css?v=<?php echo time(); ?>" />
-    <link rel="stylesheet" type="text/css" href="../../assets/css/nav.css?v=<?php echo time(); ?>" />
+    <link rel="stylesheet" type="text/css" href="<?php echo BASE_URL; ?>/assets/css/nav.css?v=<?php echo time(); ?>" />
+    <link rel="stylesheet" type="text/css" href="<?php echo BASE_URL; ?>/assets/css/reservasi.css?v=<?php echo time(); ?>" />
+    <script type="text/javascript" src="<?php echo BASE_URL; ?>/assets/js/script.js?v=<?php echo time(); ?>"></script>
 </head>
 
 <body>
+    <?php tampil_pesan() ?>
     <div id="nav">
         <div class="head-nav">
             <div class="logo">
-                <a href="../../index.php">
-                    <img src="../../assets/img/logo.png" alt="Logo BoBook" />
+                <a href="<?php echo BASE_URL; ?>/index.php">
+                    <img src="<?php echo BASE_URL; ?>/assets/img/logo.png" alt="Logo BoBook" />
                 </a>
             </div>
             <ul class="menu-navigasi">
-                <li><a href="../../index.php">Beranda</a></li>
-                <li><a href="../../index.php">HomeStay</a></li>
+                <li><a href="<?php echo BASE_URL; ?>/index.php">Beranda</a></li>
+                <li><a href="<?php echo BASE_URL; ?>/index.php">HomeStay</a></li>
                 <?php if (sudah_login() && $_SESSION['role'] == 'user') { ?>
-                    <li><a href="reservasi.php">Reservasi Saya</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/user/reservasi/reservasi.php">Reservasi Saya</a></li>
                 <?php } ?>
                 <?php if (sudah_login() && $_SESSION['role'] == 'admin') { ?>
                     <li><a href="<?php echo BASE_URL; ?>/admin/dashboard.php">Dashboard</a></li>
-                    <li><a href="<?php echo BASE_URL; ?>/admin/homestay.php">Homestay</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/admin/homestay.php">Kelola Homestay</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/admin/reservasi.php">Reservasi</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/admin/ulasan.php">Ulasan</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/admin/pengguna.php">Pengguna</a></li>
@@ -56,7 +58,7 @@ $result = mysqli_query($koneksi, $query);
                         <span><?php echo e($_SESSION['nama']); ?></span>
                     </a>
                 </li>
-                <li><a class="logout-link" href="../../auth/logout.php">Keluar</a></li>
+                <li><a class="logout-link" href="<?php echo BASE_URL; ?>/auth/logout.php">Keluar</a></li>
             </ul>
         </div>
     </div>
@@ -97,8 +99,11 @@ $result = mysqli_query($koneksi, $query);
                                 <a class="tombol tombol-kecil" href="bayar.php?id=<?php echo e($r["id_reservasi"]); ?>"><?php echo $r["status_bayar"] == null ? "Bayar" : "Upload ulang"; ?></a>
                                 <a class="tombol tombol-kecil tombol-garis" href="editReservasi.php?id=<?php echo e($r["id_reservasi"]); ?>">Ubah</a>
                             <?php } ?>
+                            <?php if (boleh_ulasan($r["status"], $r["tgl_checkout"])) { ?>
+                                <a class="tombol tombol-kecil" href="ulasan.php?id=<?php echo e($r["id_reservasi"]); ?>"><?php echo $r["rating_ulasan"] == null ? "Beri ulasan" : "Ubah ulasan"; ?></a>
+                            <?php } ?>
                             <?php if ($r["status"] != "dikonfirmasi") { ?>
-                                <form class="inline" method="post" action="hapusReservasi.php" onsubmit="return confirm('Hapus reservasi ini?');">
+                                <form class="inline" method="post" action="hapusReservasi.php" onsubmit="return konfirmasiForm(event, this);">
                                     <input type="hidden" name="id" value="<?php echo e($r["id_reservasi"]); ?>" />
                                     <button type="submit" class="tombol-kecil tombol-bahaya">Hapus</button>
                                 </form>
@@ -109,4 +114,14 @@ $result = mysqli_query($koneksi, $query);
             </table>
         </div>
     <?php } ?>
+
+    <div id="dialog-konfirmasi" class="dialog-overlay" style="display: none;">
+        <div class="dialog-kotak">
+            <p id="dialog-teks">Apakah Anda yakin?</p>
+            <div class="dialog-aksi">
+                <button type="button" class="tombol-kecil tombol-bahaya" onclick="lanjutSubmit()">Ya, Hapus</button>
+                <button type="button" class="tombol-kecil tombol-garis" onclick="tutupModal()">Batal</button>
+            </div>
+        </div>
+    </div>
 </body>
