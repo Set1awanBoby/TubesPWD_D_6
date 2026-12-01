@@ -7,44 +7,46 @@
 ## ✨ Fitur Utama
 
 ### Pengunjung / Tamu
-* **Pencarian & Filter Homestay:** Mencari penginapan berdasarkan lokasi, tanggal *check-in*/*check-out*, dan jumlah tamu.
-* **Detail Penginapan:** Melihat galeri foto, fasilitas, harga per malam, serta ketersediaan kamar.
-* **Reservasi Online:** Form pemesanan langsung dengan kalkulasi total biaya menginap otomatis menggunakan JavaScript.
-* **Riwayat & Status Pemesanan:** Memantau status reservasi (Menunggu Konfirmasi, Dikonfirmasi, Selesai).
+* **Pencarian & Filter Homestay:** Mencari penginapan berdasarkan lokasi/nama, tanggal *check-in*/*check-out*, dan jumlah tamu.
+* **Detail Penginapan:** Melihat foto penginapan, fasilitas, harga per malam, serta ketersediaan kamar, ulasan.
+* **Reservasi Online:** Form pemesanan langsung dengan kalkulasi total biaya menginap.
+* **Riwayat & Status Pemesanan:** Memantau status reservasi (Menunggu Konfirmasi, Dikonfirmasi, Dibatalkan).
 
 ### Admin / Pemilik Homestay
-* **Dashboard Ringkasan:** Melihat total reservasi masuk, pendapatan, dan okupansi kamar.
-* **Manajemen Homestay (CRUD):** Menambah, mengubah, dan menghapus data unit *homestay* beserta fotonya.
+* **Dashboard Ringkasan:** Melihat data homestay, reservasi, user, status.
+* **Manajemen (CRUD):** Menambah, mengubah, dan menghapus data homestay, reservasi, ulasan.
 * **Konfirmasi Reservasi:** Memverifikasi pembayaran dan mengubah status pesanan tamu.
 
 ## 🛠️ Teknologi yang Digunakan
 
-Proyek ini dikembangkan murni tanpa *framework* pihak ketiga untuk menjaga performa ringan dan struktur kode yang mudah dipelajari:
-* **Backend:** PHP Native (PHP 8.x)
-* **Frontend Markup:** XHTML 1.0 Strict / Transitional
-* **Styling:** CSS3 murni (Custom Layout / Flexbox / Grid)
-* **Interaktivitas:** Vanilla JavaScript (DOM Manipulation & Validasi Form)
-* **Database:** MySQL / MariaDB
-* **Web Server:** Apache (XAMPP / Laragon / LAMP)
+Proyek ini dikembangkan murni tanpa *framework* pihak ketiga:
+* **Backend:** PHP Murni
+* **Frontend Markup:** XHTML
+* **Styling:** CSS Murni
+* **Interaktivitas:** JavaScript
+* **Database:** MySQL 
+* **Web Server:** Apache (XAMPP)
 
 ## 📁 Struktur Direktori
 
 ```text
-BoBook/
-├── assets/
-│   ├── css/          # File stylesheet CSS
-│   ├── js/           # File JavaScript murni
-│   └── images/       # Aset gambar & upload foto homestay
-├── config/
-│   └── database.php  # Konfigurasi koneksi database MySQL
-├── admin/            # Halaman panel admin (dashboard, kelola kamar, pesanan)
-├── includes/         # Komponen berulang (header.php, footer.php, navbar.php)
-├── database/
-│   └── bobook.sql    # File dump struktur & data awal database
-├── index.php         # Halaman utama / beranda
-├── detail.php        # Halaman detail homestay
-├── booking.php       # Halaman proses reservasi
-└── login.php         # Halaman autentikasi pengguna & admin
+TubesPWD_D_6/
+├── admin/ # folder untuk bagian admin (dashboard.php, homestay_form.php, dll)
+├── assets/ # folder untuk aset aset seperti (css, js, img)
+│   ├── css/ # folder untuk css
+│   │   └──  admin/ # untuk css bagian admin
+│   ├── img/ # untuk menyimpan aset gambar        
+│   └── js/ # untuk menyimpan file js
+├── auth/ # autentikasi (register, login, logout) php
+├── database/ # koneksi ke database
+├── includes/ # fungsi fungsi
+├── uploads/ # folder menyimpan gambar dari browser
+├── user/ # folder untuk bagian user
+|   ├── reservasi/ # folder untuk bagian reservasi user (bayar, bukti, reservasi, ulasan, dll)
+|   └── profil.php # profil page
+├── homestay_detail.php # detail homestay        
+├── index.php # main page (home)       
+└── reservasi_proses.php # proses untuk reservasi         
 ```
 
 ## 🚀 Cara Menjalankan Proyek (Lokal)
@@ -52,7 +54,7 @@ BoBook/
 Ikuti langkah-langkah berikut untuk menjalankan **BoBook** di komputer lokal Anda:
 
 ### Prasyarat
-* Web server lokal seperti **XAMPP**, **Laragon**, atau **WAMP** (PHP 7.4 atau 8.x & MySQL).
+* Web server lokal seperti **XAMPP** atau **Laragon** (PHP & MySQL).
 * Web browser modern (Chrome, Firefox, Edge).
 
 ### Langkah Instalasi
@@ -65,34 +67,18 @@ Ikuti langkah-langkah berikut untuk menjalankan **BoBook** di komputer lokal And
 
 2. **Buat dan impor database:**
    * Buka **phpMyAdmin** (`http://localhost/phpmyadmin`).
-   * Buat database baru dengan nama `db_bobook`.
-   * Pilih tab **Import**, lalu unggah file `database/bobook.sql` yang ada di dalam folder proyek.
+   * copy teks pada file **database.sql** tempel pada sql di phpMyAdmin.
 
-3. **Sesuaikan konfigurasi database:**
-   Buka file `config/database.php` dan pastikan kredensial sesuai dengan server lokal Anda:
-   ```php
-   <?php
-   $host = "localhost";
-   $user = "root";
-   $pass = "";
-   $db   = "db_bobook";
-
-   $conn = mysqli_connect($host, $user, $pass, $db);
-   ?>
-   ```
-
-4. **Jalankan di browser:**
+3. **Jalankan di browser:**
    Nyalakan modul **Apache** dan **MySQL**, lalu buka browser dan akses:
    ```text
-   http://localhost/BoBook
+   http://localhost/TubesPWD_D_6
    ```
 
 ## 🔐 Akun Demo (Opsional)
 
-Jika Anda menyertakan data awal pada file SQL, Anda dapat menggunakan akun berikut untuk pengujian:
-* **Admin:** `admin@bobook.com` | Password: `password123`
-* **Tamu:** `tamu@bobook.com` | Password: `password123`
+* **Admin:** `admin` | Password: `admin123`
 
 ## 📄 Lisensi
 
-Proyek ini dibuat untuk tujuan pembelajaran dan pengembangan portofolio. Bebas digunakan dan dimodifikasi sesuai kebutuhan.
+Proyek ini dibuat untuk tujuan penilaian UAS Pada matakuliah Pemrograman Web Dasar. Bebas digunakan dan dimodifikasi sesuai kebutuhan.
