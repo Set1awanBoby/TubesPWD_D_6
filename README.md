@@ -75,7 +75,7 @@ Ikuti langkah-langkah berikut untuk menjalankan **BoBook** di komputer lokal And
    http://localhost/TubesPWD_D_6
    ```
 
-## 🔐 Akun Demo (Opsional)
+## 🔐 Akun Demo
 
 * **Admin:** `admin` | Password: `admin123`
 
