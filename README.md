@@ -61,7 +61,7 @@ Ikuti langkah-langkah berikut untuk menjalankan **BoBook** di komputer lokal And
 
 1. **Clone atau unduh repositori ini:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com](https://github.com/Set1awanBoby/TubesPWD_D_6.git
    ```
    *(Atau ekstrak file ZIP ke dalam folder `htdocs/` pada XAMPP atau `www/` pada Laragon).*
 
