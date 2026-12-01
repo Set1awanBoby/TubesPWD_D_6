@@ -31,22 +31,22 @@ Proyek ini dikembangkan murni tanpa *framework* pihak ketiga:
 
 ```text
 TubesPWD_D_6/
-├── admin/ # folder untuk bagian admin (dashboard.php, homestay_form.php, dll)
-├── assets/ # folder untuk aset aset seperti (css, js, img)
-│   ├── css/ # folder untuk css
-│   │   └──  admin/ # untuk css bagian admin
-│   ├── img/ # untuk menyimpan aset gambar        
-│   └── js/ # untuk menyimpan file js
-├── auth/ # autentikasi (register, login, logout) php
-├── database/ # koneksi ke database
-├── includes/ # fungsi fungsi
-├── uploads/ # folder menyimpan gambar dari browser
-├── user/ # folder untuk bagian user
-|   ├── reservasi/ # folder untuk bagian reservasi user (bayar, bukti, reservasi, ulasan, dll)
-|   └── profil.php # profil page
-├── homestay_detail.php # detail homestay        
-├── index.php # main page (home)       
-└── reservasi_proses.php # proses untuk reservasi         
+├── admin/                 # folder untuk bagian admin (dashboard.php, homestay_form.php, dll)
+├── assets/                # folder untuk aset aset seperti (css, js, img)
+│   ├── css/               # folder untuk css
+│   │   └──  admin/        # untuk css bagian admin
+│   ├── img/               # untuk menyimpan aset gambar        
+│   └── js/                # untuk menyimpan file js
+├── auth/                  # autentikasi (register, login, logout) php
+├── database/              # koneksi ke database
+├── includes/              # fungsi fungsi untuk mempermudah
+├── uploads/               # folder menyimpan gambar dari browser
+├── user/                  # folder untuk bagian user
+|   ├── reservasi/         # folder untuk bagian reservasi user (bayar, bukti, reservasi, ulasan, dll)
+|   └── profil.php         # profil page
+├── homestay_detail.php    # detail homestay        
+├── index.php              # main page (home)       
+└── reservasi_proses.php   # proses untuk reservasi         
 ```
 
 ## 🚀 Cara Menjalankan Proyek (Lokal)
