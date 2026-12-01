@@ -13,15 +13,13 @@ $query = "SELECT ul.*, r.kode_reservasi, h.nama_homestay, u.nama_lengkap
           ORDER BY ul.created_at DESC";
 $result = mysqli_query($koneksi, $query);
 
-$judul = "Data Ulasan";
-
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="id" lang="id">
 
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <title>Dashboard - BoBook</title>
+    <title>Ulasan - BoBook</title>
     <link rel="stylesheet" type="text/css" href="<?php echo BASE_URL; ?>/assets/css/nav.css?v=<?php echo time(); ?>" />
     <link rel="stylesheet" type="text/css" href="<?php echo BASE_URL; ?>/assets/css/admin/ulasan.css?v=<?php echo time(); ?>" />
     <script type="text/javascript" src="<?php echo BASE_URL; ?>/assets/js/script.js?v=<?php echo time(); ?>"></script>
