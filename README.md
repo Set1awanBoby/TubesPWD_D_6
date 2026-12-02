@@ -1,7 +1,5 @@
 # BoBook 
 
-**BoBook** adalah aplikasi web reservasi *homestay* atau *penginapan* yang dibangun menggunakan PHP murni tanpa *framework*. Aplikasi ini memudahkan pengguna untuk mencari, melihat detail penginapan, dan melakukan pemesanan kamar, serta dilengkapi halaman pengelolaan untuk pemilik atau admin *homestay*.
-
 <img src="assets/img/logo.png" alt="Tampilan Beranda BoBook" width="400" />
 
 ## ✨ Fitur Utama
