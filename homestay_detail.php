@@ -159,7 +159,7 @@ $daftar_ulasan = mysqli_query($koneksi, $query);
                 <p class="harga-besar"><?php echo rupiah($h["harga_per_malam"]); ?>/malam</p>
                 <?php tampil_pesan(); ?>
 
-                <?php if ($_SESSION['role'] == 'admin') { ?>
+                <?php if (sudah_login() && $_SESSION['role'] == 'admin') { ?>
                     <p>Admin tidak bisa memesan homestay !</p>
                 <?php } else { ?>
                     <!-- Form 1: hitung total (method GET, memuat ulang halaman ini) -->
@@ -180,7 +180,7 @@ $daftar_ulasan = mysqli_query($koneksi, $query);
                     </form>
                 <?php } ?>
 
-                <?php if ($total > 0 && $_SESSION['role'] == 'user') { ?>
+                <?php if ($total > 0) { ?>
                     <div class="rincian">
                         <div class="baris"><span><?php echo rupiah($h["harga_per_malam"]); ?> x <?php echo e($malam); ?> malam</span><span><?php echo rupiah($total); ?></span></div>
                         <div class="baris"><span>Biaya Layanan</span><span><?php echo rupiah($biaya); ?></span></div>
@@ -208,7 +208,7 @@ $daftar_ulasan = mysqli_query($koneksi, $query);
         <?php if ($rating["jumlah"] == 0) { ?>
             <p class="kecil">Belum ada ulasan untuk homestay ini.</p>
         <?php } else { ?>
-            <p><span class="bintang"><?php echo bintang(round($rating["rata"])); ?></span>
+            <p><span class="bintang"><?php echo bintang($rating["rata"]); ?></span>
                 <strong><?php echo number_format($rating["rata"], 1); ?></strong> dari 5.0 (<?php echo e($rating["jumlah"]); ?> ulasan)
             </p>
             <?php while ($u = mysqli_fetch_assoc($daftar_ulasan)) { ?>
